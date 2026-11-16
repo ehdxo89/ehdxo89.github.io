@@ -82,6 +82,22 @@ PS Remote Play용 DualSense와 Xbox 클라우드용 XInput은 버튼의 이름�
 
 이동 옵션은 기본적으로 꺼져 있다. 켜면 기본 이동 버튼은 우클릭이며, 이동에 쓰는 동안 해당 클릭은 게임에 전달되지 않는다. Surface에서 이 버전을 빌드하고 설치해 앱 실행까지 확인했다.
 
+## 두 패드의 형태를 한 아이콘에 담기
+
+초기에는 파란 키캡과 십자 모양을 썼다. Xbox 모드를 더하면서 PS의 곡선과 Xbox의 X 획을 파랑·초록으로 연결하는 시안도 만들었다. 두 로고를 나란히 붙인 인상이 강해, 최종안에서는 컨트롤러의 실루엣을 사용했다.
+
+<figure>
+  <img src="/assets/pxpad/icon-concept.png" alt="파란 PlayStation 심볼과 초록 Xbox 심볼을 배치한 초기 시안" width="160" height="160" loading="lazy" />
+  <figcaption>초기 시안. 두 플랫폼의 로고를 파랑과 초록으로 구분했다. 로고의 상표권은 각 권리자에게 있다.</figcaption>
+</figure>
+
+[Controllercons](https://controllercons.github.io/)의 DualSense 왼쪽 절반과 Xbox Series 컨트롤러 오른쪽 절반을 붙이고, 가운데 이음새와 잘린 버튼을 정리했다. 양쪽을 같은 회색으로 맞춰 하나의 컨트롤러처럼 보이게 했다.
+
+<figure>
+  <img src="/assets/pxpad/app-icon.png" alt="DualSense 왼쪽과 Xbox Series 컨트롤러 오른쪽을 합친 회색 PXPad 아이콘" width="160" height="160" loading="lazy" />
+  <figcaption>PXPad에 적용한 최종 앱 아이콘. Controllercons 2.1 기반. © 2023 Kieran McClung. <a href="/assets/pxpad/Controllercons-OFL-1.1.txt">SIL Open Font License 1.1</a></figcaption>
+</figure>
+
 ## 가상 패드가 연결된 다음에 확인할 것
 
 검증도 입력 경로를 따라 나누었다. 매핑 로직에서는 키와 마우스가 어떤 패드 상태를 만드는지 확인한다. 백엔드 검사에서는 컨트롤러 보고서와 오래된 입력의 판정, 잘못된 입력을 받았을 때의 종료를 확인한다. 프로세스 통합 검사는 USB/IP 연결 절차와 장치 종류, 부모 파이프가 닫힌 뒤 리스너가 정리되는지까지 다룬다.
