@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const demoUrl = "https://leonida-loot-atlas.dewy-prawn-0369.chatgpt.site";
+---
+<Layout title="레오니다 노획 지도" description="GTA VI 공식 지도와 315개 위치 항목을 연결한 모바일 웹 토이 프로젝트." active="leonida">
+  <section class="case-hero wrap">
+    <p class="eyebrow">웹 토이 프로젝트</p>
+    <h1>레오니다<br /><em>노획 지도.</em></h1>
+    <p class="intro">GTA VI 스토리 모드에서 무기와 이동 수단의 획득 위치를 검색하고, 지도에서 확대해 보는 모바일 웹 앱입니다.</p>
+    <div class="links">
+      <a class="button" href={demoUrl}>지도 웹 앱 열기</a>
+      <a href="/studies/leonida-loot-map/">개발기 읽기</a>
+    </div>
+    <p class="evidence-note">지도 웹 앱은 소유자 계정으로 접근할 수 있습니다. 개발기는 누구나 읽을 수 있습니다.</p>
+    <div class="case-meta">
+      <div><span>무기 위치</span><strong>132개</strong></div>
+      <div><span>이동 수단 위치</span><strong>183개</strong></div>
+      <div><span>원본 지도</span><strong>5,775 × 7,900px</strong></div>
+    </div>
+  </section>
+  <section class="wrap section story">
+    <div><h2>지도를 쓰는 방법</h2></div>
+    <div class="story-body">
+      <p>이름·지역·격자로 찾거나 지도에서 숫자 핀을 누르면 해당 구역의 목록이 열립니다. 장비를 고르면 지도에서 위치가 확대됩니다.</p>
+      <p>두 손가락으로 지도 영역을 확대·축소하고 한 손가락으로 이동할 수 있습니다. 핀은 근사 위치이고 개별 항목에는 공략 출처가 연결돼 있습니다.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0 .75rem; }
+</style>
