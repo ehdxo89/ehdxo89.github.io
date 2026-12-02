@@ -44,11 +44,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   html {scroll-padding-top:88px}
   .site-header-slot {height:100px}
   .site-header-shell {position:relative}
+  .site-header-shell:has(.scroll-progress:not([hidden])) .header {border-bottom:0}
   .site-header-slot.is-compact .site-header-shell {
     position:fixed;inset:0 0 auto;z-index:30;
-    background:var(--paper);border-bottom:1px solid var(--line);
+    background:var(--paper);
   }
-  .site-header-slot.is-compact .header {min-height:64px;height:64px;border-bottom:0}
+  .site-header-slot.is-compact .header {min-height:64px;height:64px}
   .site-header-slot.is-compact .brand {font-size:16px}
   .site-header-slot.is-compact .brand-mark {width:29px;height:29px;font-size:25px;border-radius:8px}
   .site-header-slot.is-compact .brand-note {display:none}
