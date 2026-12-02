@@ -34,4 +34,4 @@ Surface에서 Mac 채팅을 조작해도 해당 채팅의 파일 읽기는 Mac�
 
 후속 실험에서는 Mac과 Surface를 같은 Tailscale 네트워크에 연결했다. Mac에서 Surface의 Windows OpenSSH를 거쳐 Windows 폴더와 WSL 저장소를 읽었다. WSL까지 실제로 닿는지는 저장소의 README를 읽어 확인했다. 이 경로는 Mac에서 실행 중인 채팅이 Surface의 파일을 직접 참조할 때 시험한 것이다. Codex의 채팅 조작과 Jump Desktop의 화면 조작은 각각 별도 경로로 두었다. [Tailscale 연결 유형](https://tailscale.com/docs/reference/connection-types) · [Jump Desktop Connect 연결 방식](https://support.jumpdesktop.com/hc/en-us/articles/360042490351-Administrators-Guide-For-Jump-Desktop-Connect)
 
-기록에서 네트워크가 명확한 파일 읽기 재시험은 **Surface가 Wi‑Fi에 연결된 상태**에서 했다. 앞선 파일 조회 때 셀룰러만 켜져 있었는지는 확인되지 않았다. 따라서 현재 확인된 범위는 Codex 원격 채팅 조회, 두 호스트의 Docker 검증, Wi‑Fi에서 Tailscale 경유 Windows·WSL 파일 읽기까지다. 셀룰러 단독 접속과 Wi‑Fi에서 셀룰러로 넘어가는 순간 세션이 유지되는지는 별도 검증으로 남겼다.
+Surface가 Wi‑Fi에 연결된 상태에서 Tailscale 경유 Windows·WSL 파일 읽기를 재시험했다. **Surface의 셀룰러 단독 연결도 실제로 확인했다.** Wi‑Fi에서 셀룰러로 전환하는 순간에 기존 세션이 유지됐는지는 확인 기록이 없다.
