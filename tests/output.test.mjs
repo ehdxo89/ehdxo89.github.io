@@ -60,3 +60,27 @@ test('home, study index, article routes and RSS agree on published studies', () 
  assert.doesNotMatch(home, /href="\/projects\/leonida\/"/);
  assert.doesNotMatch(home + index, /href="\/studies\/writing-template\/"/);
 });
+
+test('PXPad responsive captures keep their original links and emit local variants', () => {
+  const page = readFileSync(join(root, 'studies/pxpad/index.html'), 'utf8');
+  const captures = [...page.matchAll(/<figure class="study-capture pxpad-capture">([\s\S]*?)<\/figure>/g)];
+  assert.equal(captures.length, 3);
+  for (const [, figure] of captures) {
+    const original = figure.match(/href="(\/assets\/pxpad\/screenshots\/[^"]+\.png)"/)?.[1];
+    assert.ok(original && existsSync(join(root, original)));
+    const image = figure.match(/<img [^>]+>/)?.[0];
+    assert.ok(image);
+    assert.match(image, /alt="[^"]+"/);
+    assert.match(image, /width="1600"/);
+    assert.match(image, /height="1113"/);
+    assert.match(image, /loading="lazy"/);
+    assert.match(image, /sizes="[^"]+"/);
+    assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
+    const candidates = image.match(/srcset="([^"]+)"/)?.[1].split(', ');
+    assert.ok(candidates?.length > 1);
+    for (const candidate of candidates) {
+      const url = candidate.match(/^(\/_astro\/\S+\.webp) \d+w$/)?.[1];
+      assert.ok(url && existsSync(join(root, url)), candidate);
+    }
+  }
+});
