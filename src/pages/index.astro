@@ -37,7 +37,7 @@ const latest = posts.filter(post => post.id !== feature?.id).slice(0, 3);
         <h2 id="recent-title">최근 학습 기록</h2>
         <a class="home-link" href="/studies/">모든 글 보기 <span aria-hidden="true">↗</span></a>
       </div>
-      <PostList posts={latest} />
+      <PostList posts={latest} heading="h3" />
     </section>
 
     <section class="wrap home-section home-projects" id="projects" aria-labelledby="projects-title">
@@ -80,6 +80,7 @@ const latest = posts.filter(post => post.id !== feature?.id).slice(0, 3);
     letter-spacing: -.075em;
     line-height: 1.07;
     word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   .home-intro h1 span { color: var(--home-blue); }

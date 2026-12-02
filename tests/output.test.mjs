@@ -67,6 +67,20 @@ test('Pagefind indexes exactly the public study routes', () => {
  assert.ok(existsSync(join(bundle, 'pagefind.js')));
 });
 
+test('home, study index, article routes and RSS agree on published studies', () => {
+ const home = readFileSync(join(root, 'index.html'), 'utf8');
+ const index = readFileSync(join(root, 'studies/index.html'), 'utf8');
+ const rss = readFileSync(join(root, 'rss.xml'), 'utf8');
+ const studyLinks = page => [...page.matchAll(/<a class="post-item" href="([^"]+)"/g)].map(match => match[1]);
+ const feedLinks = [...rss.matchAll(/<item><title>.*?<\/title><link>(.*?)<\/link>/gs)].map(match => new URL(match[1]).pathname);
+ const indexLinks = studyLinks(index);
+ assert.deepEqual(indexLinks, feedLinks);
+ assert.equal(new Set(indexLinks).size, indexLinks.length);
+ for (const link of studyLinks(home)) assert.ok(indexLinks.includes(link), link);
+ assert.doesNotMatch(home, /href="\/projects\/leonida\/"/);
+ assert.doesNotMatch(home + index, /href="\/studies\/writing-template\/"/);
+});
+
 test('PXPad responsive captures keep their original links and emit local variants', () => {
   const page = readFileSync(join(root, 'studies/pxpad/index.html'), 'utf8');
   const captures = [...page.matchAll(/<figure class="study-capture pxpad-capture">([\s\S]*?)<\/figure>/g)];
