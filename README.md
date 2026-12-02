@@ -38,7 +38,7 @@ npm run preview
 
 ## 배포
 
-GitHub Pages 설정에서 Source를 GitHub Actions로 선택합니다. `.github/workflows/deploy.yml`이 빌드·검사를 통과한 정적 산출물만 게시합니다. main push는 공개 배포를 일으키므로 변경 범위를 검토한 뒤 수행합니다.
+GitHub Pages 설정에서 Source를 GitHub Actions로 선택합니다. `.github/workflows/deploy.yml`이 빌드·검사를 통과한 정적 산출물만 게시합니다. 공개 기능이나 포스팅을 변경하면 최신 `origin/main`에 맞춰 검증한 뒤 같은 작업에서 `main`에 반영합니다. Actions의 배포 SHA와 성공 여부를 확인하고, 공개 URL에서 변경 내용을 확인합니다.
 
 서버가 필요한 기능은 추후 별도 HTTPS API로 연결합니다. 홈페이지 코드에 서버 비밀키를 넣지 않습니다.
 
