@@ -10,7 +10,7 @@ draft: false
 
 ## Codex에 적용할 스킬
 
-1. **Frontend Design · 바로 활용.** 콘텐츠 성격에 맞는 타이포그래피, 여백과 시각적 위계를 먼저 정한다. DEVLOG 홈은 실제 레오니다 화면을 대표 이미지로 쓰고, 추천 글과 최근 글을 한눈에 구분한다. [Anthropic frontend-design](https://skills.sh/anthropics/skills/frontend-design)
+1. **Frontend Design · 바로 활용.** 콘텐츠 성격에 맞는 타이포그래피, 여백과 시각적 위계를 먼저 정한다. DEVLOG 홈은 첫 화면에 추천 글을 배치하고, 최근 글은 별도 목록에서 탐색할 수 있게 구성했다. [Anthropic frontend-design](https://skills.sh/anthropics/skills/frontend-design)
 2. **Web Design Guidelines · UI 리뷰.** 시맨틱 HTML, 목차와 링크 이름, 키보드 포커스, 모바일 화면을 점검한다. 디자인 작업 뒤에 검토 단계로 쓰기 좋다. [Vercel web-design-guidelines](https://skills.sh/vercel-labs/agent-skills/web-design-guidelines)
 3. **Playwright CLI 또는 agent-browser · 브라우저 확인.** 로컬 미리보기의 링크, 검색, 다크 모드와 가로 넘침을 브라우저 하나에서 순차적으로 재현한다. 매번 같은 시나리오를 실행할 때는 스크립트로 고정할 수 있는 Playwright가 적합하다. 페이지를 탐색하며 확인하는 작업은 agent-browser도 후보다. [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) · [Vercel agent-browser](https://skills.sh/vercel-labs/agent-browser/agent-browser)
 4. **Superpowers · 개발 절차 참고.** 조사 시점의 GitHub Trending에 올라온 프로젝트다. 디버깅과 완료 전 검증 절차를 참고하고, 위임과 작업트리 운용은 현재 저장소에 이미 있는 규칙을 적용한다. 같은 목록에 오른 diagram-design은 향후 Slack–Codex 구조도를 설명하는 글의 시각화 후보다. [GitHub Trending](https://github.com/trending) · [Superpowers](https://github.com/obra/superpowers) · [diagram-design](https://github.com/cathrynlavery/diagram-design)
@@ -36,4 +36,4 @@ npx skills add vercel-labs/agent-skills --skill web-design-guidelines
 - **Astro 콘텐츠 컬렉션 · 적용.** 추천 글, 최근 글, 본문과 RSS를 동일한 공개 글 목록에서 가져온다. 기존 Markdown 워크플로와 정적 배포를 유지한다. [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/)
 - **반응형 CSS와 접근성 · 적용.** CSS Grid, 유동적인 타이포그래피, OS 테마와 기존 포커스 스타일을 활용한다. 화면에 맞춰 구조를 바꾸되 링크와 글 탐색은 기본 HTML로 제공한다. CSS 기능을 확장할 때 Baseline으로 지원 범위를 확인한다. [Web Platform Baseline](https://web.dev/baseline)
 - **Pagefind · 본문 검색이 필요해질 때 실험.** 현재 검색은 제목·요약·태그를 다룬다. 글이 늘면 빌드된 HTML에 검색 색인을 추가해 서버 없이 본문도 찾을 수 있다. 전환 전 한국어 검색 정확도와 색인 용량을 측정할 만하다. [Pagefind](https://pagefind.app/)
-- **Astro 이미지 최적화 · 이미지 사용량이 늘면 적용.** 현재 홈은 이미 있는 실제 WebP 화면을 재사용한다. 캡처가 늘면 이미지 크기 지정과 뷰포트별 출력으로 모바일 전송량을 관리할 수 있다. [Astro Images](https://docs.astro.build/en/guides/images/)
+- **Astro 이미지 최적화 · 이미지 사용량이 늘면 적용.** 레오니다 프로젝트 상세는 실제 화면을 담은 WebP 이미지를 사용한다. 캡처가 늘면 이미지 크기 지정과 뷰포트별 출력으로 모바일 전송량을 관리할 수 있다. [Astro Images](https://docs.astro.build/en/guides/images/)
