@@ -1,13 +1,43 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import { dateLabel } from '../lib/posts';
-const { posts } = Astro.props;
+
+interface Props {
+  posts: CollectionEntry<'studies'>[];
+  heading?: 'h2' | 'h3';
+}
+
+const { posts, heading: Heading = 'h2' } = Astro.props;
 ---
-<div class="post-list">
-  {posts.map((post) => (
-    <a class="post-item" href={`/studies/${post.id}/`}>
-      <div class="post-meta"><time datetime={post.data.date.toISOString()}>{dateLabel(post.data.date)}</time><span>{post.data.tags.join(' · ')}</span></div>
-      <div><h3>{post.data.title}</h3><p>{post.data.description}</p></div>
-      <span class="post-arrow" aria-hidden="true">↗</span>
-    </a>
+<ul class="post-list" role="list">
+  {posts.map(({ id, data: { title, description, date, tags } }) => (
+    <li data-tags={JSON.stringify(tags)}>
+      <a class="post-item" href={`/studies/${id}/`} aria-labelledby={`post-${id}`}>
+        <div class="post-meta">
+          <time datetime={date.toISOString()}>{dateLabel(date)}</time>
+          <span>{tags.join(' · ')}</span>
+        </div>
+        <div class="post-summary">
+          <Heading id={`post-${id}`}>{title}</Heading>
+          <p>{description}</p>
+        </div>
+        <span class="post-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
   ))}
-</div>
+</ul>
+
+<style>
+  .post-list { list-style: none; padding: 0; margin: 0; }
+  .post-item { overflow-wrap: anywhere; }
+  .post-summary h2, .post-summary h3 {
+    font-size: clamp(1.25rem, 2vw, 1.45rem);
+    margin: 0 0 .5rem;
+    line-height: 1.45;
+  }
+  .post-item:is(:hover, :focus-visible) :is(h2, h3) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+</style>

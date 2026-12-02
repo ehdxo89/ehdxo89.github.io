@@ -63,7 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     new ResizeObserver(scheduleUpdate).observe(document.body);
     updateScrollUI();
   </script>
-  <main id="main"><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
   <footer class="footer wrap">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">d.</span> DEVLOG</a>
     <p>스터디 · 프로젝트 · 코드</p>
