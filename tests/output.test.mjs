@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
+import {gunzipSync} from 'node:zlib';
 const root=new URL('../dist/',import.meta.url).pathname;
 const walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(p,e.name)):[join(p,e.name)]);
 const html=walk(root).filter(p=>p.endsWith('.html'));
@@ -45,6 +46,25 @@ test('Leonida is listed under Projects and links to the original web app',()=>{
  assert.doesNotMatch(nav,/href="\/projects\/leonida\/"/);
  assert.match(landing,/href="https:\/\/leonida-loot-atlas\.dewy-prawn-0369\.chatgpt\.site\/"/);
  assert.doesNotMatch(landing,/<iframe|fbritoferreira/);
+});
+
+test('Pagefind indexes exactly the public study routes', () => {
+ const bundle = join(root, 'pagefind');
+ const manifest = JSON.parse(readFileSync(join(bundle, 'pagefind-entry.json'), 'utf8'));
+ const publicRoutes = html
+  .filter(file => file.startsWith(join(root, 'studies') + '/') && file !== join(root, 'studies/index.html'))
+  .map(file => '/' + file.slice(root.length).replace(/index\.html$/, ''))
+  .sort();
+ const fragments = readdirSync(join(bundle, 'fragment')).filter(file => file.endsWith('.pf_fragment'));
+ const indexedRoutes = fragments.map(file => {
+  const decoded = gunzipSync(readFileSync(join(bundle, 'fragment', file))).toString('utf8');
+  assert.ok(!decoded.includes('DRAFT_EXAMPLE_NOT_PUBLISHED'));
+  return JSON.parse(decoded.slice(decoded.indexOf('{'))).url;
+ }).sort();
+ assert.deepEqual(Object.keys(manifest.languages), ['ko']);
+ assert.equal(manifest.languages.ko.page_count, publicRoutes.length);
+ assert.deepEqual(indexedRoutes, publicRoutes);
+ assert.ok(existsSync(join(bundle, 'pagefind.js')));
 });
 
 test('home, study index, article routes and RSS agree on published studies', () => {
