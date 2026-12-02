@@ -35,3 +35,15 @@ test('monochrome icon and browser theme metadata on every page',()=>{
 test('active CSS uses fingerprinted build assets',()=>{
  for(const file of html){const text=readFileSync(file,'utf8');assert.match(text,/href="\/_astro\/[^"]+\.css"/);assert.ok(!text.includes('href="/assets/style.css"'));assert.ok(!text.includes('href="/assets/blog.css"'));}
 });
+
+test('Leonida is listed under Projects and embeds the attributed public map',()=>{
+ const projects=readFileSync(join(root,'projects/index.html'),'utf8');
+ const landing=readFileSync(join(root,'projects/leonida/index.html'),'utf8');
+ const nav=landing.match(/<nav aria-label="주 메뉴">[\s\S]*?<\/nav>/)?.[0];
+ assert.match(projects,/href="\/projects\/leonida\/"/);
+ assert.match(nav,/href="\/projects\/" aria-current="page"/);
+ assert.doesNotMatch(nav,/href="\/projects\/leonida\/"/);
+ assert.match(landing,/<iframe src="https:\/\/fbritoferreira\.github\.io\/gta6\/\?kinds=weapon,vehicle&amp;embed=1"/);
+ assert.match(landing,/Open GTA 6 Map · fbritoferreira/);
+ assert.match(landing,/CC BY 4\.0/);
+});
