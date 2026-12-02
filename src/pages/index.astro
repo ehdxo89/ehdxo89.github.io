@@ -3,11 +3,211 @@ import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import LeonidaProjectCard from "../components/LeonidaProjectCard.astro";
 import PostList from "../components/PostList.astro";
-import {publishedPosts} from "../lib/posts";
+import { dateLabel, publishedPosts } from "../lib/posts";
+
 const posts = await publishedPosts();
+const feature = posts.find(post => post.id === "codex-web-harness");
+const latest = posts.filter(post => post.id !== feature?.id).slice(0, 3);
 ---
-<Layout title="개발 기록과 프로젝트 — DEVLOG"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span> BUILD · LEARN · SHARE</p><h1>개발 기록.<br><em>프로젝트와 코드.</em></h1><p class="intro">스터디 내용 정리. 프로젝트 구현과 검증.<br>웹 시연과 GitHub 소스 공개.</p><a class="button" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a><p class="hero-foot">AI NATIVE <span>/</span> WEB <span>/</span> MOBILE <span>/</span> SERVER</p></div>
-<div class="hero-art" aria-label="요청에서 구현과 검증으로 이어지는 개발 흐름"><div class="art-grid"></div><div class="art-top"><span>THE DEVELOPMENT LOOP</span><span aria-hidden="true">↗</span></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="flow-note note-one"><span class="mini-icon">#</span><div><small>01 · REQUEST</small><strong>요청</strong></div></div><div class="flow-note note-two"><span class="mini-icon code-icon">&lt;/&gt;</span><div><small>02 · BUILD</small><strong>구현</strong></div></div><div class="flow-note note-three"><span class="mini-icon check-icon">✓</span><div><small>03 · VERIFY</small><strong>검증</strong></div></div><div class="art-bottom"><span class="dot"></span> 요청 → 구현 → 검증</div></div></section>
-<section class="wrap section"><div class="section-head"><div><p class="eyebrow">STUDY NOTES</p><h2>최근 학습 기록</h2></div><a href="/studies/">모든 글 보기 →</a></div><PostList posts={posts.slice(0, 3)} /></section><section class="projects wrap section" id="projects" aria-labelledby="projects-title"><div class="section-head"><div><p class="eyebrow">SELECTED WORK</p><h2 id="projects-title">프로젝트<span class="count">02</span></h2></div></div><div class="featured-projects"><ProjectCard /><LeonidaProjectCard /></div><p class="collection-note"><a href="/projects/">프로젝트 모아보기 →</a></p></section>
-<section id="approach" class="approach section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">BEHIND THE WORK</p><h2>기록 관리</h2></div><p class="approach-intro">Notion · GitHub · 홈페이지</p></div><div class="approach-grid"><article><span class="number">01 / PROCESS</span><h3>Notion</h3><p>학습 메모, 설계 초안, 진행 기록.</p></article><article><span class="number">02 / SOURCE</span><h3>GitHub</h3><p>소스 코드, 변경 이력, 검증 결과.</p></article><article><span class="number">03 / EXPERIENCE</span><h3>블로그와 쇼케이스</h3><p>공개 학습 글, 프로젝트 소개, 웹 시연.</p></article></div></div></section></Layout>
-<style>.featured-projects { display: grid; gap: 1.25rem; }</style>
+<Layout title="개발 기록과 프로젝트" description="직접 만든 프로젝트와 구현 과정, 검증 결과를 모은 개발 블로그.">
+  <div class="home">
+    <section class="wrap home-hero" aria-labelledby="home-title">
+      <div class="home-intro">
+        <h1 id="home-title">개발을<br />기록합니다<span>.</span></h1>
+        <p>직접 만든 도구와 웹 프로젝트. 설계에서 구현, 검증까지의 과정을 기록합니다.</p>
+        <div class="home-actions">
+          <a class="home-primary" href="/studies/">스터디 읽기 <span aria-hidden="true">↗</span></a>
+          <a class="home-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <a class="home-preview" href="/projects/leonida/">
+        <img src="/assets/leonida/desktop.webp" alt="레오니다 노획 지도의 데스크톱 화면" width="1280" height="900" fetchpriority="high" />
+        <span class="preview-label"><span><strong>레오니다 노획 지도</strong><small>인터랙티브 지도 · 구현 기록</small></span><span aria-hidden="true">↗</span></span>
+      </a>
+    </section>
+
+    {feature && (
+      <section class="home-band" aria-labelledby="feature-title">
+        <div class="wrap feature-grid">
+          <div class="feature-meta">
+            <span>추천 스터디</span>
+            <time datetime={feature.data.date.toISOString()}>{dateLabel(feature.data.date)}</time>
+          </div>
+          <div>
+            <h2 id="feature-title">{feature.data.title}</h2>
+            <p>{feature.data.description}</p>
+          </div>
+          <a class="feature-link" href={`/studies/${feature.id}/`}>조사 읽기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    )}
+
+    <section class="wrap home-section" aria-labelledby="recent-title">
+      <div class="home-section-head">
+        <h2 id="recent-title">최근 학습 기록</h2>
+        <a class="home-link" href="/studies/">모든 글 보기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <PostList posts={latest} />
+    </section>
+
+    <section class="wrap home-section home-projects" id="projects" aria-labelledby="projects-title">
+      <div class="home-section-head">
+        <h2 id="projects-title">프로젝트</h2>
+        <a class="home-link" href="/projects/">프로젝트 목록 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-grid">
+        <LeonidaProjectCard />
+        <ProjectCard />
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .home {
+    --home-blue: #213eaf;
+    --home-band: #e9edff;
+    --home-band-ink: #192d7f;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .home {
+      --home-blue: #b5c2ff;
+      --home-band: #212c58;
+      --home-band-ink: #e3e9ff;
+    }
+  }
+
+  .home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 5.5rem);
+    align-items: center;
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .home-intro h1 {
+    margin: 0;
+    font-size: clamp(3rem, 7.1vw, 7rem);
+    font-weight: 850;
+    letter-spacing: -.075em;
+    line-height: 1.07;
+    word-break: keep-all;
+  }
+
+  .home-intro h1 span { color: var(--home-blue); }
+  .home-intro p {
+    max-width: 30ch;
+    margin: 1.5rem 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    word-break: keep-all;
+  }
+
+  .home-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem 1.25rem;
+  }
+
+  .home-primary, .home-link, .feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 44px;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+
+  .home-primary {
+    padding: .65rem 1rem;
+    border-radius: .375rem;
+    color: var(--paper);
+    background: var(--home-blue);
+  }
+
+  .home-link, .feature-link {
+    text-decoration: underline;
+    text-underline-offset: .28em;
+  }
+
+  .home-preview {
+    display: block;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    background: var(--white);
+  }
+
+  .home-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center;
+    border-radius: .75rem .75rem 0 0;
+    background: #252038;
+  }
+
+  .preview-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .9rem 1.1rem;
+  }
+
+  .preview-label strong, .preview-label small { display: block; }
+  .preview-label small { color: var(--muted); }
+  .home-preview:hover strong { text-decoration: underline; text-underline-offset: .25em; }
+
+  .home-band {
+    border-block: 1px solid var(--line);
+    background: var(--home-band);
+    color: var(--home-band-ink);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: minmax(7rem, .8fr) minmax(0, 3.5fr) auto;
+    gap: 1.25rem 2rem;
+    align-items: center;
+    padding-block: 1.8rem;
+  }
+
+  .feature-meta { display: grid; gap: .2rem; font-size: .875rem; font-weight: 650; }
+  .feature-meta time { font-size: .75rem; font-weight: 500; }
+  .feature-grid h2, .home-section-head h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.25;
+    letter-spacing: -.045em;
+    word-break: keep-all;
+  }
+
+  .feature-grid p { margin: .5rem 0 0; word-break: keep-all; }
+  .home-section { padding-block: clamp(2.75rem, 6vw, 5rem) 0; }
+  .home-projects { padding-bottom: clamp(3rem, 7vw, 6rem); scroll-margin-top: 5rem; }
+  .home-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-grid { display: grid; gap: 1rem; }
+
+  @media (max-width: 760px) {
+    .home-hero, .feature-grid { grid-template-columns: minmax(0, 1fr); }
+    .home-hero { gap: 1.75rem; padding-block: 2.75rem; }
+    .home-intro h1 { font-size: clamp(3.2rem, 11vw, 5.5rem); }
+    .home-preview img { aspect-ratio: 16 / 9; }
+    .feature-grid { gap: .75rem; padding-block: 1.25rem; }
+    .feature-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; }
+    .feature-link { justify-self: start; }
+    .home-projects { scroll-margin-top: 1rem; }
+  }
+</style>
