@@ -1,52 +1,26 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 
-const mapUrl = "https://fbritoferreira.github.io/gta6/?kinds=weapon,vehicle";
-const privateMapUrl = "https://leonida-loot-atlas.dewy-prawn-0369.chatgpt.site/";
+const mapUrl = "https://leonida-loot-atlas.dewy-prawn-0369.chatgpt.site/";
 ---
-<Layout title="레오니다 노획 지도" description="GTA VI 무기 및 희귀 차량 위치를 로그인 없이 공개 지도에서 살펴보세요." active="projects">
-  <section class="case-hero wrap map-hero">
+<Layout title="레오니다 노획 지도" description="GTA VI 스토리 모드의 무기와 이동 수단 위치를 검색하는 한국어 웹 앱입니다." active="projects">
+  <section class="case-hero wrap">
     <p class="eyebrow">GTA VI · 스토리 모드</p>
     <h1>레오니다 <em>노획 지도.</em></h1>
-    <p class="intro">무기와 희귀 차량의 출현 위치를 지도에서 바로 확인하세요.</p>
-  </section>
-
-  <section class="wrap map-section" aria-labelledby="map-title">
-    <figure class="map-shell">
-      <div class="map-heading">
-        <div>
-          <h2 id="map-title">무기와 희귀 차량 위치</h2>
-          <p>지도를 확대하고 핀을 눌러 위치를 확인하세요.</p>
-        </div>
-        <a href={mapUrl} target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
-      </div>
-      <iframe
-        src={mapUrl + "&embed=1"}
-        title="레오니다 무기와 희귀 차량 인터랙티브 지도"
-        allowfullscreen
-        referrerpolicy="no-referrer"
-      ></iframe>
-      <figcaption>
-        <span>지도 제공 <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map · fbritoferreira</a></span>
-        <span><a href="https://github.com/fbritoferreira/gta6/blob/main/LICENSE">CC BY 4.0</a> · 무기·차량 필터 적용</span>
-      </figcaption>
-    </figure>
+    <p class="intro">무기와 이동 수단의 획득 위치를 검색하고, 지도에서 위치와 한국어 공략을 확인할 수 있는 모바일 웹 앱입니다.</p>
     <div class="project-links">
-      <a class="button" href="/studies/leonida-loot-map/">개발기 읽기</a>
-      <a href={privateMapUrl}>한국어 공략 앱 · 소유자 전용</a>
+      <a class="button" href={mapUrl}>지도 웹앱 열기 <span aria-hidden="true">↗</span></a>
+      <a href="/studies/leonida-loot-map/">개발기 읽기</a>
+    </div>
+    <p class="evidence-note">지도 웹앱은 배포에 사용한 ChatGPT 계정으로 로그인해야 열 수 있습니다.</p>
+    <div class="case-meta">
+      <div><span>무기 위치</span><strong>132개</strong></div>
+      <div><span>이동 수단 위치</span><strong>183개</strong></div>
+      <div><span>무기 분류</span><strong>12종</strong></div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .map-hero { margin-bottom: 0; padding-bottom: clamp(1rem, 3vw, 2.25rem); border-bottom: 0; }
-  .map-section { padding-bottom: clamp(2.5rem, 8vw, 5rem); }
-  .map-shell { margin: 0; overflow: hidden; border-radius: 1rem; background: #141b2b; color: #f8ecf2; border: 1px solid #394458; }
-  .map-heading, figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.25rem; padding: .9rem clamp(.85rem, 3vw, 1.5rem); }
-  .map-heading h2 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.4rem); }
-  .map-heading p { margin: .25rem 0 0; color: #d3c7d4; font-size: .88rem; }
-  .map-shell a { color: #f6c6d8; text-decoration: underline; text-underline-offset: .22em; }
-  iframe { display: block; width: 100%; height: clamp(400px, 68svh, 720px); border: 0; background: #0f1d30; }
-  figcaption { color: #d3c7d4; font-size: .82rem; }
-  .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+  .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.5rem 0 .75rem; }
 </style>
