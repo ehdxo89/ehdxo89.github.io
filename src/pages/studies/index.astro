@@ -9,10 +9,11 @@ const tags = [...new Set(posts.flatMap(post => post.data.tags))];
 <section class="wrap listing-hero"><p class="eyebrow">STUDY NOTES / {String(posts.length).padStart(2, '0')}</p><h1>스터디 기록</h1><p class="intro">학습 내용과 구현 과정 정리.</p></section>
 <section class="wrap section study-index">
   <div class="study-controls" id="study-controls" hidden>
-    <label for="study-search">글 검색<input id="study-search" type="search" placeholder="제목, 요약, 태그 검색" autocomplete="off" /></label>
+    <label for="study-search">글 검색<input id="study-search" type="search" placeholder="제목, 요약, 태그, 본문 검색" autocomplete="off" /></label>
     <label for="study-tag">주제<select id="study-tag"><option value="">전체 주제</option>{tags.map(tag => <option value={tag}>{tag}</option>)}</select></label>
     <p id="study-count" role="status" aria-live="polite">{posts.length}개의 글</p>
   </div>
+  <p id="study-search-error" class="notice" role="status" hidden>본문 검색을 불러오지 못했습니다. 제목, 요약, 태그 검색은 사용할 수 있습니다.</p>
   <PostList posts={posts} />
   <p id="study-empty" class="notice" hidden>검색 결과 없음. 검색어나 주제 변경 필요.</p>
   <noscript><p class="control-hint">글 읽기는 JavaScript 없이 가능. 검색·필터는 JavaScript 필요.</p></noscript>
@@ -21,19 +22,61 @@ const tags = [...new Set(posts.flatMap(post => post.data.tags))];
   const input = document.querySelector<HTMLInputElement>('#study-search')!;
   const tag = document.querySelector<HTMLSelectElement>('#study-tag')!;
   const entries = [...document.querySelectorAll<HTMLAnchorElement>('.post-item')];
-  const filter = () => {
-    const query = input.value.trim().toLocaleLowerCase('ko');
-    let visible = 0;
-    entries.forEach(entry => {
-      const tags = entry.querySelector('.post-meta span')!.textContent!.split(' · ');
-      const match = entry.textContent!.toLocaleLowerCase('ko').includes(query) && (!tag.value || tags.includes(tag.value));
-      entry.hidden = !match;
-      if (match) visible++;
-    });
-    document.querySelector('#study-count')!.textContent = visible + '개의 글';
-    (document.querySelector('#study-empty') as HTMLElement).hidden = visible > 0;
+  const count = document.querySelector('#study-count')!;
+  const empty = document.querySelector<HTMLElement>('#study-empty')!;
+  const error = document.querySelector<HTMLElement>('#study-search-error')!;
+  const pagefindPath = '/pagefind/pagefind.js';
+  type PagefindSearchModule = {
+    search(query: string): Promise<{ results: { data(): Promise<{ url: string }> }[] }>;
   };
-  input.addEventListener('input', filter);
+  let pagefind: Promise<PagefindSearchModule> | undefined;
+  let searchVersion = 0;
+
+  function showMatches(query: string, bodyMatches = new Set<string>()) {
+    let visible = 0;
+    for (const entry of entries) {
+      const tags = entry.querySelector('.post-meta span')!.textContent!.split(' · ');
+      const match = entry.textContent!.toLocaleLowerCase('ko').includes(query)
+        || bodyMatches.has(new URL(entry.href).pathname);
+      entry.hidden = !match || (!!tag.value && !tags.includes(tag.value));
+      if (!entry.hidden) visible++;
+    }
+    count.textContent = visible + '개의 글';
+    empty.hidden = visible > 0;
+  }
+
+  let timer: ReturnType<typeof setTimeout>;
+  function filter() {
+    const version = ++searchVersion;
+    const query = input.value.trim().toLocaleLowerCase('ko');
+    clearTimeout(timer);
+    error.hidden = true;
+    showMatches(query);
+    if (!query) return;
+    count.textContent = '본문 검색 중…';
+    empty.hidden = true;
+    timer = setTimeout(async () => {
+      try {
+        pagefind ??= import(/* @vite-ignore */ pagefindPath);
+        const { results } = await (await pagefind).search(query);
+        if (version !== searchVersion) return;
+        const matches = await Promise.all(results.map(result => result.data()));
+        if (version === searchVersion) {
+          showMatches(query, new Set(matches.map(match => new URL(match.url, location.href).pathname)));
+        }
+      } catch {
+        if (version === searchVersion) {
+          showMatches(query);
+          error.hidden = false;
+        }
+      }
+    }, 180);
+  }
+
+  input.addEventListener('input', event => {
+    if (!(event as InputEvent).isComposing) filter();
+  });
+  input.addEventListener('compositionend', filter);
   tag.addEventListener('change', filter);
   document.querySelector<HTMLElement>('#study-controls')!.hidden = false;
 </script>
