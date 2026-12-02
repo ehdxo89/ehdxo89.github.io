@@ -7,6 +7,12 @@
 - 런타임 서버·DB·AI 호출은 없습니다.
 - 첫 프로젝트의 Slack–Codex 체험은 브라우저 안에서 동작하는 모의 시연입니다. 실제 연동 브리지 소스나 실행 로그가 아닙니다.
 
+## 작업과 통합
+
+1. `git status --short --branch`와 관련 diff를 확인하고 `git fetch origin`을 실행합니다. 채팅별로 `git worktree add -b codex/<고유-주제> <격리-경로> origin/main`을 사용합니다.
+2. 홈은 `src/pages/index.astro`, 공통 레이아웃은 `src/layouts/Layout.astro`, 글은 `src/content/studies/`에서 시작합니다. 글·첨부 경로는 작업별로 고유하게 정합니다. 홈·공통 레이아웃·스타일·컬렉션 스키마·배포 워크플로의 편집 담당은 채팅에서 먼저 정합니다.
+3. 담당 채팅에 기준 SHA, 브랜치·작업트리와 편집 파일을 기록합니다. 검증 후에는 원격 SHA 또는 PR, 실행 명령·결과, 미검증 항목을 남깁니다. 동시 작업은 통합 담당과 합칠 순서를 맞추고 최신 통합본에 빌드와 검사를 실행합니다.
+
 ## 개발과 검증
 
 ```sh
@@ -38,7 +44,14 @@ npm run preview
 
 ## 배포
 
-GitHub Pages 설정에서 Source를 GitHub Actions로 선택합니다. `.github/workflows/deploy.yml`이 빌드·검사를 통과한 정적 산출물만 게시합니다. 공개 기능이나 포스팅을 변경하면 최신 `origin/main`에 맞춰 검증한 뒤 같은 작업에서 `main`에 반영합니다. Actions의 배포 SHA와 성공 여부를 확인하고, 공개 URL에서 변경 내용을 확인합니다.
+GitHub Pages 설정에서 Source를 GitHub Actions로 선택합니다. `.github/workflows/deploy.yml`이 빌드·검사를 통과한 정적 산출물만 게시합니다. 공개 기능이나 포스팅을 변경하면 최신 `origin/main`에 맞춰 검증한 뒤 같은 작업에서 `main`에 반영합니다. 대상 SHA의 실행을 찾아 `headSha`와 `build`·`deploy` 결과를 확인합니다.
+
+```sh
+gh run list --repo ehdxo89/ehdxo89.github.io --workflow deploy.yml --branch main --commit "$DEPLOY_SHA"
+gh run view "$DEPLOY_RUN_ID" --repo ehdxo89/ehdxo89.github.io --json headSha,status,conclusion,jobs,url
+```
+
+`DEPLOY_SHA`는 통합 커밋이고 `DEPLOY_RUN_ID`는 목록에서 찾은 실행 ID입니다. 공개 URL에서 변경 내용을 직접 확인한 뒤 SHA, 실행 링크와 결과, 확인한 URL을 담당 채팅에 남깁니다.
 
 서버가 필요한 기능은 추후 별도 HTTPS API로 연결합니다. 홈페이지 코드에 서버 비밀키를 넣지 않습니다.
 
