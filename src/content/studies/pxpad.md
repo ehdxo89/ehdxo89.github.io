@@ -102,18 +102,24 @@ Surface에서 설정 창을 숨겼다가 다시 열었을 때 같은 프로세�
 
 2026년 12월 2일 Windows ARM64에서 PXPad 0.5.5를 실행해 촬영했다. 설정 화면 하단에는 이전 버전인 0.5.0 표기가 남아 있다. 가상 패드를 연결하기 전의 앱 화면이며, 게임 플레이와 게임 위 상태 표시는 캡처에 포함되지 않았다.
 
-<figure>
-  <a href="/assets/pxpad/screenshots/01-play-playstation-dark.png"><img src="/assets/pxpad/screenshots/01-play-playstation-dark.png" alt="PS Remote Play 플레이 화면과 DualSense 연결 메뉴" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+<figure class="study-capture pxpad-capture">
+
+[![PS Remote Play 플레이 화면과 DualSense 연결 메뉴](../../../public/assets/pxpad/screenshots/01-play-playstation-dark.png)](/assets/pxpad/screenshots/01-play-playstation-dark.png)
+
   <figcaption>PS Remote Play 플레이 화면과 DualSense 연결 메뉴</figcaption>
 </figure>
 
-<figure>
-  <a href="/assets/pxpad/screenshots/02-play-xbox-dark.png"><img src="/assets/pxpad/screenshots/02-play-xbox-dark.png" alt="Xbox 앱·클라우드 플레이 화면과 Xbox 컨트롤러 연결 메뉴" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+<figure class="study-capture pxpad-capture">
+
+[![Xbox 앱·클라우드 플레이 화면과 Xbox 컨트롤러 연결 메뉴](../../../public/assets/pxpad/screenshots/02-play-xbox-dark.png)](/assets/pxpad/screenshots/02-play-xbox-dark.png)
+
   <figcaption>Xbox 앱·클라우드 플레이 화면과 Xbox 컨트롤러 연결 메뉴</figcaption>
 </figure>
 
-<figure>
-  <a href="/assets/pxpad/screenshots/11-mapping-playstation-dark.png"><img src="/assets/pxpad/screenshots/11-mapping-playstation-dark.png" alt="PlayStation 모드에서 패드 버튼별 키를 지정하는 화면" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+<figure class="study-capture pxpad-capture">
+
+[![PlayStation 모드에서 패드 버튼별 키를 지정하는 화면](../../../public/assets/pxpad/screenshots/11-mapping-playstation-dark.png)](/assets/pxpad/screenshots/11-mapping-playstation-dark.png)
+
   <figcaption>PlayStation 모드에서 패드 버튼별 키를 지정하는 화면</figcaption>
 </figure>
 
