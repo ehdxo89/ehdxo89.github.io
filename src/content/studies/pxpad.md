@@ -98,6 +98,45 @@ Surface에서 설정 창을 숨겼다가 다시 열었을 때 같은 프로세�
 
 0.5.3에서는 전체 화면 게임이 상태 표시를 가리면 표시 순서를 복구하도록 했다. 표시 위치도 게임 창의 모서리에서 게임이 열려 있는 모니터의 모서리로 옮겼다. 같은 모니터에서는 창 크기를 바꾸거나 전체 화면으로 전환해도 표시 위치가 유지된다.
 
+## Windows ARM64에서 실행한 PXPad 화면
+
+2026년 12월 2일 Windows ARM64에서 PXPad 0.5.5를 실행해 촬영했다. 설정 화면 하단에는 이전 버전인 0.5.0 표기가 남아 있다. 가상 패드를 연결하기 전의 앱 화면이며, 게임 플레이와 게임 위 상태 표시는 캡처에 포함되지 않았다.
+
+<figure>
+  <a href="/assets/pxpad/screenshots/01-play-playstation-dark.png"><img src="/assets/pxpad/screenshots/01-play-playstation-dark.png" alt="PS Remote Play 플레이 화면과 DualSense 연결 메뉴" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+  <figcaption>PS Remote Play 플레이 화면과 DualSense 연결 메뉴</figcaption>
+</figure>
+
+<figure>
+  <a href="/assets/pxpad/screenshots/02-play-xbox-dark.png"><img src="/assets/pxpad/screenshots/02-play-xbox-dark.png" alt="Xbox 앱·클라우드 플레이 화면과 Xbox 컨트롤러 연결 메뉴" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+  <figcaption>Xbox 앱·클라우드 플레이 화면과 Xbox 컨트롤러 연결 메뉴</figcaption>
+</figure>
+
+<figure>
+  <a href="/assets/pxpad/screenshots/11-mapping-playstation-dark.png"><img src="/assets/pxpad/screenshots/11-mapping-playstation-dark.png" alt="PlayStation 모드에서 패드 버튼별 키를 지정하는 화면" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+  <figcaption>PlayStation 모드에서 패드 버튼별 키를 지정하는 화면</figcaption>
+</figure>
+
+<figure>
+  <a href="/assets/pxpad/screenshots/03-mapping-xbox-dark.png"><img src="/assets/pxpad/screenshots/03-mapping-xbox-dark.png" alt="Xbox 모드에서 패드 버튼별 키를 지정하는 화면" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+  <figcaption>Xbox 모드에서 패드 버튼별 키를 지정하는 화면</figcaption>
+</figure>
+
+<figure>
+  <a href="/assets/pxpad/screenshots/04-mouse-dark.png"><img src="/assets/pxpad/screenshots/04-mouse-dark.png" alt="마우스 이동, 감도, 데드존, 평활화 설정" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+  <figcaption>마우스 이동, 감도, 데드존, 평활화 설정</figcaption>
+</figure>
+
+<figure>
+  <a href="/assets/pxpad/screenshots/06-settings-dark.png"><img src="/assets/pxpad/screenshots/06-settings-dark.png" alt="앱 테마, 백그라운드 실행, 입력 상태 표시 설정" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+  <figcaption>앱 테마, 백그라운드 실행, 입력 상태 표시 설정</figcaption>
+</figure>
+
+<figure>
+  <a href="/assets/pxpad/screenshots/07-play-playstation-light.png"><img src="/assets/pxpad/screenshots/07-play-playstation-light.png" alt="밝은 테마의 PS Remote Play 플레이 화면" width="1600" height="1113" style="display:block;width:100%;height:auto" loading="lazy" /></a>
+  <figcaption>밝은 테마의 PS Remote Play 플레이 화면</figcaption>
+</figure>
+
 ## 두 패드의 형태를 한 아이콘에 담기
 
 초기에는 파란 키캡과 십자 모양을 썼다. Xbox 모드를 더하면서 PS의 곡선과 Xbox의 X 획을 파랑·초록으로 연결하는 시안도 만들었다. 두 로고를 나란히 붙인 인상이 강해, 최종안에서는 컨트롤러의 실루엣을 사용했다.
