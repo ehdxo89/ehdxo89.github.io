@@ -5,12 +5,13 @@ const mapUrl = "https://leonida-loot-atlas.dewy-prawn-0369.chatgpt.site/";
 ---
 <Layout title="레오니다 노획 지도" description="GTA VI 스토리 모드의 무기와 이동 수단 위치를 검색하는 한국어 웹 앱입니다." active="projects">
   <section class="case-hero wrap">
+    <a href="/projects/">← 프로젝트 목록</a>
     <p class="eyebrow">GTA VI · 스토리 모드</p>
     <h1>레오니다 <em>노획 지도.</em></h1>
-    <p class="intro">무기와 이동 수단의 획득 위치를 검색하고, 지도에서 위치와 한국어 공략을 확인할 수 있는 모바일 웹 앱입니다.</p>
+    <p class="intro">게임 중 휴대폰으로 필요한 장비를 바로 찾을 수 있도록, PDF 공략을 검색과 확대가 가능한 모바일 웹 앱으로 발전시켰습니다.</p>
     <div class="project-links">
       <a class="button" href={mapUrl}>지도 웹앱 열기 <span aria-hidden="true">↗</span></a>
-      <a href="/studies/leonida-loot-map/">개발기 읽기</a>
+      <a href="#development-log">개발 로그 보기 ↓</a>
     </div>
     <p class="evidence-note">지도 웹앱은 배포에 사용한 ChatGPT 계정으로 로그인해야 열 수 있습니다.</p>
     <div class="case-meta">
@@ -19,8 +20,39 @@ const mapUrl = "https://leonida-loot-atlas.dewy-prawn-0369.chatgpt.site/";
       <div><span>무기 분류</span><strong>12종</strong></div>
     </div>
   </section>
+  <section class="wrap section story" aria-labelledby="implementation-title">
+    <div><h2 id="implementation-title">프로젝트 개요</h2></div>
+    <div class="story-body">
+      <p>장비 이름·지역·지도 격자로 검색하거나 무기 종류를 고르면 지도 핀과 목록이 함께 바뀝니다. 핀에서 획득 조건과 한국어 공략을 열고, 확인된 장착 파츠와 출처를 볼 수 있습니다.</p>
+      <p>휴대폰에서는 지도와 목록을 탭으로 전환하고, 넓은 화면에서는 두 패널을 나란히 표시합니다. 핀은 공식 인쇄용 지도를 기준으로 옮긴 근사 위치입니다.</p>
+      <figure class="app-capture">
+        <img src="/assets/leonida/desktop.webp" alt="레오니다 노획 지도 실행 화면. 왼쪽에 위치 핀이 표시된 지도, 오른쪽에 검색 가능한 장비 목록이 있다." width="1280" height="900" loading="lazy" />
+        <figcaption>개발 중 Chrome에서 캡처한 화면. 지도 원본은 Rockstar Games의 공식 인쇄용 지도입니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap section story" id="development-log" aria-labelledby="development-title">
+    <div><h2 id="development-title">개발 로그</h2></div>
+    <div class="story-body">
+      <ol class="development-steps">
+        <li><h3>PDF에서 검색 가능한 웹앱으로</h3><p>대표 위치 9곳을 표시한 PDF에서 시작해 315개 획득 위치로 확장했습니다. 가까운 핀은 숫자로 묶고, 핀 묶음을 누르면 해당 구역의 장비 목록을 열도록 했습니다.</p></li>
+        <li><h3>고해상도 지도를 구역별로 로딩</h3><p>5,775 × 7,900픽셀 원본을 세 해상도의 WebP 타일로 나눴습니다. 확대하면 화면에 들어오는 타일만 읽고, 두 손가락 사이의 지도 지점을 고정해 확대 중 위치를 놓치지 않게 했습니다.</p></li>
+        <li><h3>무기별 분류와 공략 상세 추가</h3><p>권총, 기관단총, 산탄총 등 12종으로 필터를 세분화했습니다. 개조 내역에서는 실제 장착 파츠와 도색·장식을 구분하고, 확인된 부품에 출처를 연결했습니다.</p></li>
+        <li><h3>모바일 조작과 앱 설치 검증</h3><p>Chrome의 모바일 모의 환경에서 확대·드래그, 검색, 핀 이동과 좁은 화면에서 넓은 화면으로 바꿀 때의 동작을 확인했습니다. 갤럭시 Z 폴드7의 삼성 인터넷에서는 설치 확인창이 표시됐지만 앱스 화면에 추가되는 단계는 확인하지 못했습니다.</p></li>
+      </ol>
+      <a class="button" href="/studies/leonida-loot-map/">전체 개발기와 모바일 화면 보기 →</a>
+    </div>
+  </section>
 </Layout>
 
 <style>
+  .app-capture { margin: 1.5rem 0 0; }
+  .app-capture img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .app-capture figcaption { margin-top: .6rem; font-size: .85rem; }
+  .development-steps { margin: 0 0 1.5rem; padding-inline-start: 1.35rem; }
+  .development-steps li + li { margin-top: 1.25rem; }
+  .development-steps h3 { margin: 0 0 .35rem; }
+  .development-steps p { margin: 0; }
+  #development-log { scroll-margin-top: 6rem; }
   .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.5rem 0 .75rem; }
 </style>
