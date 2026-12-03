@@ -1,1 +1,0 @@
-Synthetic dist audit fixture for PR verification.
