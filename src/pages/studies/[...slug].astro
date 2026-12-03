@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 ---
-<Layout title={post.data.title} description={post.data.description} active="studies">
+<Layout title={post.data.title} description={post.data.description} active="studies" type="article">
 <header class="wrap article-header">
   <a class="back-link" href="/studies/">← 스터디 목록</a>
   <p class="eyebrow">STUDY NOTE / {post.data.tags.join(' · ')}</p>

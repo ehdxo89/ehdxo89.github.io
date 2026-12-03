@@ -1,8 +1,9 @@
 ---
 import "../styles/base.css";
 import "../styles/site.css";
-interface Props { title: string; description?: string; active?: string; }
-const { title, description = '스터디 기록, 웹 프로젝트 시연, 공개 소스.', active = '' } = Astro.props;
+interface Props { title: string; description?: string; active?: string; type?: 'website' | 'article'; }
+const { title, description = '스터디 기록, 웹 프로젝트 시연, 공개 소스.', active = '', type = 'website' } = Astro.props;
+const pageTitle = `${title.replace(/ — DEVLOG$/, '')} — DEVLOG`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -13,12 +14,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title.replace(/ — DEVLOG$/, '')} — DEVLOG</title>
+  <title>{pageTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta property="og:title" content={title} />
+  <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={type} />
   <meta property="og:url" content={canonical} />
   <link rel="icon" href="/assets/favicon-monochrome.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="DEVLOG 스터디" href="/rss.xml" />
