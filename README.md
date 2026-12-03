@@ -56,3 +56,7 @@ gh run view "$DEPLOY_RUN_ID" --repo ehdxo89/ehdxo89.github.io --json headSha,sta
 서버가 필요한 기능은 추후 별도 HTTPS API로 연결합니다. 홈페이지 코드에 서버 비밀키를 넣지 않습니다.
 
 Styles: `src/styles/base.css` and `src/styles/site.css` are the active CSS sources. Astro fingerprints the generated assets. Old public CSS paths remain for compatibility and are not linked by current pages. Desktop layout starts at 761 CSS pixels; touch input does not disable the compact header or scroll progress.
+
+## 공개 산출물 검사
+
+`npm test`는 빌드된 `dist`의 공개 경로·링크와 함께 비밀값 패턴, 로컬 경로, 초안 표식, 소스맵과 예상 밖의 자산을 검사합니다. 검사만 실행하려면 `npm run audit:dist`를 사용합니다. `public/`에 의도적으로 배포할 파일을 추가할 때는 `scripts/dist-audit.mjs`의 공개 경로 목록도 갱신합니다.
