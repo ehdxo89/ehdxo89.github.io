@@ -104,3 +104,21 @@ test('PXPad responsive captures keep their original links and emit local variant
     }
   }
 });
+
+test('sitemap lists each public page at its canonical URL and robots advertises it', () => {
+  const base = 'https://ehdxo89.github.io';
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+  const expected = html.filter(file => file !== join(root, '404.html')).map(file => {
+    const url = new URL('/' + file.slice(root.length).replace(/index\.html$/, ''), base).href;
+    const page = readFileSync(file, 'utf8');
+    assert.deepEqual([...page.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(([, href]) => href), [url]);
+    return url;
+  });
+
+  assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.deepEqual(urls.sort(), expected.sort());
+  assert.doesNotMatch(sitemap, /writing-template|404\.html/);
+  assert.deepEqual(robots.trim().split(/\r?\n/), ['User-agent: *', 'Allow: /', '', `Sitemap: ${base}/sitemap.xml`]);
+});
