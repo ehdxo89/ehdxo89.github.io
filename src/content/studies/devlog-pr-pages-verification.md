@@ -59,4 +59,4 @@ main 빌드는 `deployment.json`에 전체 커밋 SHA와 대표 공개 파일의
 
 운영 중에는 우선 최신 main과 실패한 실행의 SHA를 확인한다. 현재 SHA의 일시적인 실패는 실패 작업을 재시도할 수 있으며, 아티팩트가 만료됐다면 최신 main을 다시 빌드한다. 변경 내용에 문제가 있으면 최신 main에서 되돌리기 PR을 만들고, 필수 검사를 통과한 다음 새 SHA의 배포와 공개 응답을 확인한다.
 
-[현재 배포 매니페스트](/deployment.json)
+[현재 배포 매니페스트](https://ehdxo89.github.io/deployment.json)
