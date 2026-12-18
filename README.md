@@ -67,3 +67,10 @@ Styles: `src/styles/base.css` and `src/styles/site.css` are the active CSS sourc
 ## 공개 산출물 검사
 
 `npm test`는 빌드된 `dist`의 공개 경로·링크와 함께 비밀값 패턴, 로컬 경로, 초안 표식, 소스맵과 예상 밖의 자산을 검사합니다. 검사만 실행하려면 `npm run audit:dist`를 사용합니다. `public/`에 의도적으로 배포할 파일을 추가할 때는 `scripts/dist-audit.mjs`의 공개 경로 목록도 갱신합니다.
+
+## Pages 재시도와 되돌리기
+
+1. `gh run view "$DEPLOY_RUN_ID" --json headSha,status,conclusion,jobs,url` 및 `git ls-remote origin refs/heads/main`으로 대상 실행과 최신 main SHA를 확인합니다.
+2. 일시적인 실패라면 동일 SHA가 여전히 main의 최신 커밋인지 확인하고 `gh run rerun "$DEPLOY_RUN_ID" --failed`로 재시도합니다. 아티팩트가 만료되거나 빌드 재실행이 필요하면 최신 main에 대해 `gh workflow run deploy.yml --ref main`을 사용합니다.
+3. 콘텐츠나 코드 문제는 최신 main에서 별도 브랜치를 만들고 `git revert <문제-커밋>`으로 새 커밋을 생성합니다. 병합 커밋을 되돌릴 때는 부모와 실제 변경 범위를 먼저 확인합니다. PR의 필수 검사 통과 후 병합하고 새 배포 SHA로 검증합니다.
+4. build·deploy·verify 결과와 공개 매니페스트 및 실제 응답 해시를 확인합니다. 앞선 실행의 SHA는 새 main 배포가 완료되면 현재 공개 내용과 달라질 수 있습니다.
