@@ -20,3 +20,21 @@ jobs:
       - run: npm run build
       - run: node scripts/verify-deployment.mjs write "$GITHUB_SHA"
       - run: npm test
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Run Playwright regression and accessibility checks
+        id: browser
+        timeout-minutes: 15
+        run: npm run test:browser
+        env:
+          DEVLOG_BROWSER_MUTATION: clipped-action
+      - name: Upload failed Playwright report and traces
+        if: failure() && steps.browser.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ github.run_attempt }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: error
