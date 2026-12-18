@@ -122,3 +122,27 @@ test('sitemap lists each public page at its canonical URL and robots advertises 
   assert.doesNotMatch(sitemap, /writing-template|404\.html/);
   assert.deepEqual(robots.trim().split(/\r?\n/), ['User-agent: *', 'Allow: /', '', `Sitemap: ${base}/sitemap.xml`]);
 });
+
+test('study navigation follows series order and keeps related links out of Pagefind', () => {
+  const first = 'devlog-astro-public-collections';
+  const middle = 'devlog-responsive-study-navigation';
+  const last = 'devlog-pagefind-korean-search';
+  const route = id => `/studies/${id}/`;
+  const study = id => readFileSync(join(root, route(id), 'index.html'), 'utf8');
+  const neighbors = id => [...study(id).matchAll(/<a rel="(prev|next)" href="([^"]+)"/g)]
+    .map(([, direction, href]) => [direction, href]);
+  assert.deepEqual(neighbors(first), [['next', route(middle)]]);
+  assert.deepEqual(neighbors(middle), [['prev', route(first)], ['next', route(last)]]);
+  assert.deepEqual(neighbors(last), [['prev', route(middle)]]);
+  assert.doesNotMatch(study('slack-codex-workflow'), /id="series-heading"|id="related-heading"/);
+  assert.match(study(middle), /id="related-heading"[^>]*>관련 글<\/h2>\s*<a href="\/studies\/devlog-mobile-lighthouse\//);
+  for (const page of html) {
+    assert.doesNotMatch(readFileSync(page, 'utf8'), /href="\/studies\/writing-template\//);
+  }
+  const bundle = join(root, 'pagefind', 'fragment');
+  for (const file of readdirSync(bundle).filter(file => file.endsWith('.pf_fragment'))) {
+    const decoded = gunzipSync(readFileSync(join(bundle, file))).toString('utf8');
+    const fragment = JSON.parse(decoded.slice(decoded.indexOf('{')));
+    assert.ok(!fragment.content.includes('DEVLOG 읽기와 탐색 시리즈'), fragment.url);
+  }
+});

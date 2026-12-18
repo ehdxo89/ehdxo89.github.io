@@ -4,6 +4,10 @@ description: "홈, 스터디 목록, 글 주소, RSS가 같은 Markdown 공개 �
 date: 2026-12-02
 tags: ["Astro", "콘텐츠 컬렉션", "RSS"]
 draft: false
+series:
+  title: DEVLOG 읽기와 탐색
+  order: 10
+related: [devlog-pagefind-korean-search]
 ---
 
 ## 공개 여부를 네 곳에서 맞추기

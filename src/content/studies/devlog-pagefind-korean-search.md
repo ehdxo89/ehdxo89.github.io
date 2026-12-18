@@ -4,6 +4,10 @@ description: "공개 글 8편으로 제목·요약·태그 검색을 본문 검�
 date: 2026-12-02
 tags: ["웹", "검색", "검증"]
 draft: false
+series:
+  title: DEVLOG 읽기와 탐색
+  order: 30
+related: [devlog-astro-public-collections]
 ---
 
 ## 기존 검색이 놓치는 내용
