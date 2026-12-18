@@ -12,13 +12,13 @@ const { posts, heading: Heading = 'h2' } = Astro.props;
 <ul class="post-list" role="list">
   {posts.map(({ id, data: { title, description, date, tags } }) => (
     <li data-tags={JSON.stringify(tags)}>
-      <a class="post-item" href={`/studies/${id}/`} aria-labelledby={`post-${id}`}>
+      <a class="post-item" href={`/studies/${id}/`}>
         <div class="post-meta">
           <time datetime={date.toISOString()}>{dateLabel(date)}</time>
           <span>{tags.join(' · ')}</span>
         </div>
         <div class="post-summary">
-          <Heading id={`post-${id}`}>{title}</Heading>
+          <Heading>{title}</Heading>
           <p>{description}</p>
         </div>
         <span class="post-arrow" aria-hidden="true">↗</span>
