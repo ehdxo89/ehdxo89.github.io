@@ -1,11 +1,11 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { publishedPosts, dateLabel } from '../../lib/posts';
+import { studyNavigation, dateLabel } from '../../lib/posts';
 export async function getStaticPaths() {
-  return (await publishedPosts()).map(post => ({ params: { slug: post.id }, props: { post } }));
+  return (await studyNavigation()).map(props => ({ params: { slug: props.post.id }, props }));
 }
-const { post } = Astro.props;
+const { post, previous, next, related } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 <Layout title={post.data.title} description={post.data.description} active="studies" type="article">
@@ -19,7 +19,42 @@ const { Content, headings } = await render(post);
   <aside class="article-toc" aria-label="글 목차"><strong>이 글에서</strong><nav>{headings.filter(h => h.depth === 2).map(h => <a href={`#${h.slug}`}>{h.text}</a>)}</nav></aside>
   <article class="prose" data-pagefind-body><Content />
     {post.data.project && <div class="related-project" data-pagefind-ignore><span class="eyebrow">RELATED PROJECT</span><h2>Slack × Codex</h2><p>운영 구조와 모의 시연.</p><a class="button" href={`/projects/${post.data.project}/`}>프로젝트·시연 보기 ↗</a></div>}
+    {(previous || next) && <nav class="study-links" aria-labelledby="series-heading" data-pagefind-ignore="all">
+      <h2 id="series-heading">{post.data.series?.title} 시리즈</h2>
+      {previous && <a rel="prev" href={`/studies/${previous.id}/`}><span>이전 글</span>{previous.data.title}</a>}
+      {next && <a rel="next" href={`/studies/${next.id}/`}><span>다음 글</span>{next.data.title}</a>}
+    </nav>}
+    {related.length > 0 && <nav class="study-links" aria-labelledby="related-heading" data-pagefind-ignore="all">
+      <h2 id="related-heading">관련 글</h2>
+      {related.map(study => <a href={`/studies/${study.id}/`}>{study.data.title}</a>)}
+    </nav>}
     <a class="back-link" data-pagefind-ignore href="/studies/">← 모든 스터디 글</a>
   </article>
 </div>
 </Layout>
+
+<style>
+  .study-links {
+    display: grid;
+    gap: 8px;
+    margin-block: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .study-links h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .study-links a {
+    display: block;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .study-links span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>
