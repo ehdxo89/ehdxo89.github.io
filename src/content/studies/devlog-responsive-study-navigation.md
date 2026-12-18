@@ -4,6 +4,10 @@ description: "홈에서 글 목록과 본문으로 이어지는 동선을 정리
 date: 2026-12-02
 tags: ["반응형 UI", "접근성", "Astro"]
 draft: false
+series:
+  title: DEVLOG 읽기와 탐색
+  order: 20
+related: [devlog-mobile-lighthouse]
 ---
 
 ## 홈에서 목록과 본문으로

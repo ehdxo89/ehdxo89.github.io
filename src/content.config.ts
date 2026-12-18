@@ -9,6 +9,11 @@ const studies = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).min(1),
     draft: z.boolean().default(true),
+    series: z.object({
+      title: z.string().trim().min(1),
+      order: z.number().int().positive(),
+    }).optional(),
+    related: z.array(z.string().trim().min(1)).optional(),
     project: z.literal('slack-codex').optional(),
   }),
 });

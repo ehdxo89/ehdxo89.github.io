@@ -29,7 +29,8 @@ npm run preview
 2. 제목·설명·날짜·태그·draft를 작성합니다. `writing-template.md`는 공개 가능한 작성 예시입니다.
 3. `draft: false`인 글만 목록·본문·RSS로 생성됩니다.
 4. 글과 프로젝트를 연결하려면 `project: slack-codex`를 지정합니다.
-5. 빌드와 검증 후 main 변경을 게시하면 GitHub Actions가 Pages로 배포합니다.
+5. 시리즈 글에는 같은 `series.title`과 글마다 고유한 양의 정수 `series.order`를 지정합니다. `related`에는 연결할 글의 컬렉션 ID를 순서대로 적습니다. 초안은 탐색에서 제외되고, 등록되지 않은 관련 글 ID나 공개 글의 중복 순번은 빌드 오류로 확인합니다.
+6. 빌드와 검증 후 main 변경을 게시하면 GitHub Actions가 Pages로 배포합니다.
 
 공개 저장소에는 초안 파일도 보입니다. 비공개 메모·비밀값은 이 저장소에 넣지 않습니다. Markdown에 삽입하는 HTML도 공개 코드로 취급하고 검토합니다.
 
