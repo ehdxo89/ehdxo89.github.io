@@ -8,7 +8,8 @@
     "build": "astro build && pagefind --site dist --glob \"studies/**/index.html\"",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs && npm run audit:dist",
-    "audit:dist": "node scripts/dist-audit.mjs"
+    "audit:dist": "node scripts/dist-audit.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "astro": "7.4.4"
@@ -17,6 +18,8 @@
     "node": ">=24.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
     "pagefind": "1.6.0"
   }
 }

@@ -60,3 +60,25 @@ Styles: `src/styles/base.css` and `src/styles/site.css` are the active CSS sourc
 ## 공개 산출물 검사
 
 `npm test`는 빌드된 `dist`의 공개 경로·링크와 함께 비밀값 패턴, 로컬 경로, 초안 표식, 소스맵과 예상 밖의 자산을 검사합니다. 검사만 실행하려면 `npm run audit:dist`를 사용합니다. `public/`에 의도적으로 배포할 파일을 추가할 때는 `scripts/dist-audit.mjs`의 공개 경로 목록도 갱신합니다.
+
+## 브라우저 회귀 검사
+
+Node 24 환경에서 정적 빌드를 만든 뒤 Chromium과 WebKit을 실행합니다.
+
+```sh
+npm ci
+npx playwright install chromium webkit
+npm run build
+npm run test:browser
+```
+
+320px·1440px에서 홈 버튼 잘림, 키보드 탐색, Pagefind 본문 검색과 주제 필터, JavaScript 비활성 글 읽기를 확인합니다. 홈·목록·본문의 밝은/어두운 화면은 axe와 가로 넘침 검사 후 HTML 리포트에 캡처로 남습니다. 운영체제와 브라우저별 글꼴 차이를 고려해 화면은 나란히 검토하고 테마 적용과 넘침은 자동으로 판정합니다. 캡처는 `npx playwright show-report`로 볼 수 있습니다.
+
+검사가 실제 회귀를 잡는지 확인하려면 아래 명령을 각각 실행합니다. 스타일은 해당 Playwright 페이지에만 주입되며 두 명령은 검증 실패로 종료해야 합니다.
+
+```sh
+DEVLOG_BROWSER_MUTATION=clipped-action npm run test:browser -- --project=chromium-narrow -g 'home study action'
+DEVLOG_BROWSER_MUTATION=hidden-focus npm run test:browser -- --project=chromium-narrow -g 'keyboard skips'
+```
+
+Linux CI에서는 의존성 설치 단계에 `npx playwright install --with-deps chromium webkit`를 넣고, 정적 산출물 검사 뒤에 `npm run test:browser`를 호출할 수 있습니다. 실패 시 `playwright-report/`와 `test-results/`를 검사 리포트와 추적 자료로 수집합니다.
