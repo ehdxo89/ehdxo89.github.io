@@ -44,7 +44,7 @@ npm run preview
 
 ## 배포
 
-GitHub Pages 설정에서 Source를 GitHub Actions로 선택합니다. `.github/workflows/deploy.yml`이 빌드·검사를 통과한 정적 산출물만 게시합니다. 공개 기능이나 포스팅을 변경하면 최신 `origin/main`에 맞춰 검증한 뒤 같은 작업에서 `main`에 반영합니다. 대상 SHA의 실행을 찾아 `headSha`와 `build`·`deploy` 결과를 확인합니다.
+GitHub Pages 설정에서 Source를 GitHub Actions로 선택합니다. `.github/workflows/deploy.yml`이 빌드·검사를 통과한 정적 산출물만 게시합니다. 공개 기능이나 포스팅을 변경하면 최신 `origin/main`에 맞춰 검증한 뒤 같은 작업에서 `main`에 반영합니다. 대상 SHA의 실행을 찾아 `headSha`와 `build`·`deploy`·`verify` 결과를 확인합니다. PR에는 읽기 권한의 빌드·테스트·dist 감사가 실행되며 main 규칙은 최신 기준 브랜치에서 해당 검사를 통과하도록 요구합니다.
 
 ```sh
 gh run list --repo ehdxo89/ehdxo89.github.io --workflow deploy.yml --branch main --commit "$DEPLOY_SHA"
@@ -52,6 +52,12 @@ gh run view "$DEPLOY_RUN_ID" --repo ehdxo89/ehdxo89.github.io --json headSha,sta
 ```
 
 `DEPLOY_SHA`는 통합 커밋이고 `DEPLOY_RUN_ID`는 목록에서 찾은 실행 ID입니다. 공개 URL에서 변경 내용을 직접 확인한 뒤 SHA, 실행 링크와 결과, 확인한 URL을 담당 채팅에 남깁니다.
+
+빌드에서 생성한 `deployment.json`에는 커밋 SHA와 홈, 스터디 목록, RSS, Pagefind JS·인덱스 목록의 SHA-256이 들어 있습니다. 같은 dist에서 검사를 실행한 뒤 Pages 아티팩트를 업로드합니다. 배포 후 verify 작업에서 아티팩트의 매니페스트와 공개 매니페스트, 다섯 응답의 해시를 비교합니다. 공개 응답 직접 확인은 다음 명령을 사용합니다.
+
+```sh
+node scripts/verify-deployment.mjs verify "$DEPLOY_SHA" https://ehdxo89.github.io/
+```
 
 서버가 필요한 기능은 추후 별도 HTTPS API로 연결합니다. 홈페이지 코드에 서버 비밀키를 넣지 않습니다.
 

@@ -6,17 +6,34 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.artifact.outputs.name }}
     steps:
       - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
-          build-cmd: npm run build && npm test
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/verify-deployment.mjs write "$GITHUB_SHA"
+      - run: npm test
+      - name: Name the verified artifact
+        id: artifact
+        run: echo "name=github-pages-${GITHUB_SHA}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - name: Upload the tested dist
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -26,7 +43,40 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy
+      - name: Deploy the tested artifact
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v5
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: verified-artifact
+      - run: tar -xf verified-artifact/artifact.tar -C verified-artifact ./deployment.json
+      - name: Verify the public responses
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          printf 'Deployment SHA: `%s`\n\nPages URL: %s\n\n' "$GITHUB_SHA" "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
+          for attempt in {1..12}; do
+            if node scripts/verify-deployment.mjs verify "$GITHUB_SHA" "$PAGE_URL" verified-artifact/deployment.json; then
+              echo 'Public response hashes match the deployed artifact.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if [ "$attempt" -lt 12 ]; then sleep 10; fi
+          done
+          echo 'Public response verification failed.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
