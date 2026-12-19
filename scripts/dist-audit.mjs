@@ -14,6 +14,7 @@ const publicAssets = new Set([
   'assets/leonida/desktop.webp',
   'assets/pxpad/icon-concept.png',
   'assets/pxpad/app-icon.png',
+  'assets/pxpad/pxpad-mouse-move.mp4',
   'assets/pxpad/Controllercons-OFL-1.1.txt',
   ...[
     '01-play-playstation-dark', '02-play-xbox-dark', '03-mapping-xbox-dark',

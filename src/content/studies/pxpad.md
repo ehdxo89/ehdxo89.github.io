@@ -90,6 +90,11 @@ Surface에서 설정 창을 숨겼다가 다시 열었을 때 같은 프로세�
 
 이동 옵션은 기본적으로 꺼져 있다. 켜면 기본 이동 버튼은 우클릭이며, 이동에 쓰는 동안 해당 클릭은 게임에 전달되지 않는다. Surface에서 이 버전을 빌드하고 설치해 앱 실행까지 확인했다.
 
+<figure id="pxpad-mouse-move-demo" style="margin-inline:0">
+  <video controls playsinline preload="metadata" width="720" height="960" style="display:block;width:100%;max-width:360px;height:auto" aria-label="마우스 이동 설정 10초 안내" src="/assets/pxpad/pxpad-mouse-move.mp4"></video>
+  <figcaption>PXPad 0.5.5 실제 캡처에서 ‘사용’과 ‘이동 버튼’ 위치를 확대해 보여 주는 무음 영상입니다. <a href="/assets/pxpad/pxpad-mouse-move.mp4">MP4 열기</a></figcaption>
+</figure>
+
 ## Xbox 앱과 전체 화면에서 입력 상태 유지하기
 
 0.5.1에서는 브라우저뿐 아니라 Windows Xbox 앱의 클라우드 게임 창에서도 F8로 입력을 시작할 수 있게 했다. Xbox 앱과 브라우저를 여는 버튼을 따로 두고, 다른 앱으로 전환하면 입력을 해제한다. 지원 범위는 클라우드 게임 창까지다.
