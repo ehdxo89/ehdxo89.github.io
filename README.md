@@ -45,7 +45,7 @@ npm run preview
 
 ## 배포
 
-GitHub Pages 설정에서 Source를 GitHub Actions로 선택합니다. `.github/workflows/deploy.yml`이 빌드·검사를 통과한 정적 산출물만 게시합니다. 공개 기능이나 포스팅을 변경하면 최신 `origin/main`에 맞춰 검증한 뒤 같은 작업에서 `main`에 반영합니다. 대상 SHA의 실행을 찾아 `headSha`와 `build`·`deploy`·`verify` 결과를 확인합니다. PR에는 읽기 권한의 빌드·테스트·dist 감사가 실행되며 main 규칙은 최신 기준 브랜치에서 해당 검사를 통과하도록 요구합니다.
+GitHub Pages 설정에서 Source를 GitHub Actions로 선택합니다. `.github/workflows/deploy.yml`이 빌드·검사를 통과한 정적 산출물만 게시합니다. 공개 기능이나 포스팅을 변경하면 최신 `origin/main`에 맞춰 검증한 뒤 같은 작업에서 `main`에 반영합니다. 대상 SHA의 실행을 찾아 `headSha`와 `build`·`deploy`·`verify` 결과를 확인합니다. PR에는 읽기 권한으로 빌드·테스트·dist 감사와 브라우저 회귀 검사가 실행되며 main 규칙은 최신 기준 브랜치에서 해당 검사를 통과하도록 요구합니다.
 
 ```sh
 gh run list --repo ehdxo89/ehdxo89.github.io --workflow deploy.yml --branch main --commit "$DEPLOY_SHA"
@@ -88,7 +88,9 @@ DEVLOG_BROWSER_MUTATION=clipped-action npm run test:browser -- --project=chromiu
 DEVLOG_BROWSER_MUTATION=hidden-focus npm run test:browser -- --project=chromium-narrow -g 'keyboard skips'
 ```
 
-Linux CI에서는 의존성 설치 단계에 `npx playwright install --with-deps chromium webkit`를 넣고, 정적 산출물 검사 뒤에 `npm run test:browser`를 호출할 수 있습니다. 실패 시 `playwright-report/`와 `test-results/`를 검사 리포트와 추적 자료로 수집합니다.
+main 대상 PR은 기존 필수 검사인 `DEVLOG build, test and dist audit`에서 정적 검사를 마친 뒤 Chromium과 WebKit을 설치하고 같은 빌드에 `npm run test:browser`를 실행합니다. 브라우저 검사 실패 시 PR의 Checks에서 해당 Actions 실행을 열고 Summary → Artifacts에서 `playwright-report-<실행 시도 번호>`를 다운로드합니다. 보관 기간은 14일입니다.
+
+압축을 푼 폴더에서 `npx playwright show-report playwright-report`로 HTML 리포트를 열 수 있습니다. 실패한 테스트의 추적 기록은 리포트의 Trace 또는 `test-results/` 아래의 `trace.zip`에서 확인합니다.
 
 ## Pages 재시도와 되돌리기
 
