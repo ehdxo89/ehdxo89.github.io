@@ -26,8 +26,6 @@ jobs:
         id: browser
         timeout-minutes: 15
         run: npm run test:browser
-        env:
-          DEVLOG_BROWSER_MUTATION: clipped-action
       - name: Upload failed Playwright report and traces
         if: failure() && steps.browser.outcome == 'failure'
         uses: actions/upload-artifact@v7
