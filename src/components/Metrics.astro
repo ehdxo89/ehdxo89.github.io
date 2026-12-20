@@ -1,0 +1,62 @@
+---
+const id = import.meta.env.PUBLIC_GA_ID;
+---
+{/^G-[A-Z0-9]+$/.test(id ?? "") && (
+  <aside class="wrap metrics" data-measurement={id} aria-label="방문 통계 설정" hidden>
+    <span>사이트 개선을 위해 Google Analytics 쿠키를 사용해 페이지 조회, 스크롤, 링크 클릭과 기기 정보를 Google에 전송해도 될까요? 하단에서 언제든 변경할 수 있습니다.</span>
+    <button type="button" data-choice="yes">허용</button>
+    <button type="button" data-choice="no">거절</button>
+    <button type="button" data-settings hidden>방문 통계 설정</button>
+  </aside>
+)}
+<style>
+  .metrics { padding-block: 1rem; font-size: .875rem; line-height: 1.6 }
+  .metrics span { display: block; max-width: 64ch }
+  .metrics [hidden] { display: none }
+  button { background: transparent; color: inherit; border: 1px solid; border-radius: .5rem; padding: .65rem 1rem; margin: .5rem .5rem 0 0; cursor: pointer }
+</style>
+<script is:inline>
+(() => {
+  const panel = document.querySelector('[data-measurement]');
+  if (!panel) return;
+  const key = 'devlog.metrics.v1';
+  const id = panel.dataset.measurement;
+  let choice;
+  try { choice = localStorage.getItem(key); } catch { return; }
+  const settings = panel.querySelector('[data-settings]');
+  function showOptions(open) {
+    for (const child of panel.children) child.hidden = child === settings ? open : !open;
+    settings.textContent = '방문 통계 설정 · ' + (choice === 'yes' ? '허용 중' : '거절 중');
+  }
+  settings.onclick = () => {
+    showOptions(true);
+    panel.querySelector('button').focus();
+  };
+  for (const button of panel.querySelectorAll('[data-choice]')) {
+    button.onclick = () => {
+      try { localStorage.setItem(key, button.dataset.choice); }
+      catch { panel.querySelector('span').textContent = '설정을 저장하지 못했습니다.'; return; }
+      location.reload();
+    };
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) location.reload();
+  });
+  panel.hidden = false;
+  showOptions(!['yes','no'].includes(choice));
+  if (choice !== 'yes' || location.origin !== 'https://ehdxo89.github.io') return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', id, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.append(tag);
+})();
+</script>
