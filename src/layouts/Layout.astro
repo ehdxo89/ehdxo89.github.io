@@ -1,4 +1,5 @@
 ---
+import Metrics from "../components/Metrics.astro";
 import "../styles/base.css";
 import "../styles/site.css";
 interface Props { title: string; description?: string; active?: string; type?: 'website' | 'article'; }
@@ -70,5 +71,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <p>스터디 · 프로젝트 · 코드</p>
     <div class="footer-links"><a href="/rss.xml">RSS</a><a href="/projects/">프로젝트 ↗</a></div>
   </footer>
+  <Metrics />
 </body>
 </html>

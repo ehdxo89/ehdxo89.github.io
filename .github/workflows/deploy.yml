@@ -24,6 +24,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
       - run: node scripts/verify-deployment.mjs write "$GITHUB_SHA"
       - run: npm test
       - name: Name the verified artifact
