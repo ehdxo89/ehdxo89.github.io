@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 const publicAssets = new Set([
   '.nojekyll',
   'assets/favicon.svg',
+  'assets/reading-route-video.mp4',
   'assets/favicon-monochrome.svg',
   'assets/blog.css',
   'assets/style.css',
