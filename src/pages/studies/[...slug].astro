@@ -58,3 +58,23 @@ const { Content, headings } = await render(post);
     font-size: 0.8rem;
   }
 </style>
+
+<script>
+  // Start silent demos once, when the reader reaches them. Keep native controls.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const demos = document.querySelectorAll<HTMLVideoElement>('article video[muted][playsinline]');
+  if (demos.length && !reduced.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.5) continue;
+        const video = entry.target as HTMLVideoElement;
+        observer.unobserve(video);
+        if (reduced.matches || !video.paused || video.currentTime > 0) continue;
+        video.muted = true;
+        // If autoplay is blocked, the inline play button remains available.
+        video.play().catch(() => {});
+      }
+    }, { threshold: 0.5 });
+    demos.forEach(video => observer.observe(video));
+  }
+</script>
