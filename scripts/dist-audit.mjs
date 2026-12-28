@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 const publicAssets = new Set([
   '.nojekyll',
   'assets/favicon.svg',
+  'assets/context-mode-cases.mp4',
   'assets/reading-route-video.mp4',
   'assets/favicon-monochrome.svg',
   'assets/blog.css',
@@ -27,7 +28,7 @@ const publicAssets = new Set([
 const astroReference = /\/_astro\/([\w.-]+\.[\w-]{6,}\.(?:css|js|webp))(?=[\s"'])/g;
 
 const generated = [
-  /^(?:index\.html|404\.html|deployment\.json|rss\.xml|robots\.txt|sitemap\.xml|(?:projects|studies)(?:\/[a-z0-9-]+)?\/index\.html)$/,
+  /^(?:index\.html|cases\/index\.html|404\.html|deployment\.json|rss\.xml|robots\.txt|sitemap\.xml|(?:projects|studies)(?:\/[a-z0-9-]+)?\/index\.html)$/,
   /^pagefind\/(?:pagefind(?:-highlight|-worker|-ui|-component-ui|-modular-ui)?\.js|pagefind(?:-ui|-component-ui|-modular-ui)\.css|pagefind-entry\.json|wasm\.[a-z]+\.pagefind|pagefind\.ko_[a-f0-9]+\.pf_meta)$/,
   /^pagefind\/(?:fragment\/ko_[a-f0-9]+\.pf_fragment|index\/ko_[a-f0-9]+\.pf_index)$/,
 ];

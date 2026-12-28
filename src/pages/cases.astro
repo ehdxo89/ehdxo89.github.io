@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SilentDemos from '../components/SilentDemos.astro';
+
+const runs = [
+  ['배포 성공', '9,364', '2,576', '72.5%', '50993239868'],
+  ['PR 성공', '6,700', '1,786', '73.3%', '50992868288'],
+  ['PR 실패', '6,353', '1,749', '72.5%', '50246169968'],
+];
+const cases = [
+  {
+    id: 'pagefind', tool: 'Pagefind', title: '본문 한 구절로 글 찾기',
+    result: '0건 → 1건',
+    use: '제목이 기억나지 않을 때 스터디 목록에서 본문에 나온 표현을 검색한다.',
+    measure: '공개 글 8편으로 실험했다. ‘원문 접근 불가’를 검색하면 제목·요약·태그에서는 찾지 못했던 자동화 글 한 편이 나왔다.',
+    limit: '띄어쓰기를 없애자 다른 글도 함께 나왔다. 글이 늘어나면 검색 결과도 달라진다.',
+    source: 'devlog-pagefind-korean-search', demo: '/studies/', action: '스터디 검색',
+  },
+  {
+    id: 'astro', tool: 'Astro', title: '모바일에서 캡처 전송량 줄이기',
+    result: '95.9% 감소',
+    use: 'PXPad 개발기에는 화면 폭에 맞춘 WebP를 표시하고, 세부 메뉴를 확대할 때는 원본 PNG를 연다.',
+    measure: 'Chrome 320px, 픽셀 비율 1에서 캡처 세 장의 응답 본문 합계가 1,042,481바이트에서 42,828바이트로 줄었다.',
+    limit: '로컬 빌드에서 이미지 세 장만 측정했다. 1440px에서는 감소율이 85.9%였다.',
+    source: 'devlog-astro-responsive-images', demo: '/studies/pxpad/', action: '캡처 보기',
+  },
+  {
+    id: 'playwright', tool: 'Playwright', title: '병합 전에 버튼 잘림 감지하기',
+    result: '4개 조건에서 검출',
+    use: 'DEVLOG의 PR마다 Chromium과 WebKit으로 홈 버튼의 표시 영역과 키보드 이동을 확인한다.',
+    measure: '검증용 PR에서 버튼 폭을 24px로 제한했다. 두 엔진의 320px와 1440px 화면에서 모두 잘림 검사가 실패했다.',
+    limit: '의도적으로 넣은 결함 한 종류를 검증했다. 실제 기기에서 보조 기술을 사용하는 경험은 별도 평가가 필요하다.',
+    source: 'devlog-browser-regression', demo: 'https://github.com/ehdxo89/ehdxo89.github.io/actions/runs/50246169968', action: '실패 실행 보기',
+  },
+];
+---
+<Layout title="활용 사례" active="cases" description="빌드 로그 분석, 본문 검색, 이미지 전송, 브라우저 검사의 실측 결과와 적용 범위를 살펴본다.">
+  <div class="wrap cases">
+    <h1>활용 사례</h1>
+    <nav aria-label="기술별 바로가기">
+      <a href="#context">Context Mode</a>
+      {cases.map(item => <a href={'#' + item.id}>{item.tool}</a>)}
+    </nav>
+    <article id="context" tabindex="-1">
+      <div>
+        <strong>Context Mode</strong>
+        <h2>빌드 로그에서 필요한 줄만 찾기</h2>
+        <p>배포와 PR의 상태를 조사할 때 빌드 로그를 색인하고 필요한 단서를 한 번에 검색한다.</p>
+        <p>빌드 관련 줄을 발췌해 한 번 읽은 크기와 색인·검색 두 응답의 합을 UTF-8 바이트로 비교했다. 실행 이름을 누르면 근거를 볼 수 있다.</p>
+        <table>
+          <caption>로그 발췌문별 반환량</caption>
+          <thead><tr><th>실행</th><th>원문</th><th>색인+검색</th><th>감소율</th></tr></thead>
+          <tbody>{runs.map(([name, before, after, drop, id]) =>
+            <tr><th scope="row"><a href={'https://github.com/ehdxo89/ehdxo89.github.io/actions/runs/' + id}>{name}</a></th><td>{before}</td><td>{after}</td><td>{drop}</td></tr>)}</tbody>
+        </table>
+        <p class="limit">도구 호출은 1회에서 2회로 늘었다. 실패 원인 진단의 정확도와 요청 토큰 수, 실제 요금은 측정하지 않았다.</p>
+      </div>
+      <video controls muted playsinline preload="metadata" aria-label="세 빌드 로그의 반환량 비교 무음 영상" src="/assets/context-mode-cases.mp4"></video>
+    </article>
+    {cases.map(item => (
+      <article id={item.id} tabindex="-1">
+        <div><strong>{item.tool}</strong><h2>{item.title}</h2><p>{item.use}</p>
+          <nav aria-label={item.tool + ' 관련 링크'}><a href={'/studies/' + item.source + '/'}>실험 기록</a><a href={item.demo}>{item.action} ↗</a></nav>
+        </div>
+        <div><b>{item.result}</b><p>{item.measure}</p><p class="limit">{item.limit}</p></div>
+      </article>
+    ))}
+  </div>
+  <SilentDemos />
+</Layout>
+<style>
+  .cases { padding-block:clamp(2rem,6vw,5rem); word-break:keep-all; overflow-wrap:anywhere; }
+  h1 { font-size:clamp(2.5rem,6vw,5rem); margin:0 0 1rem; letter-spacing:-.06em; }
+  nav { display:flex; flex-wrap:wrap; gap:.3rem 1.25rem; }
+  a { text-decoration:underline; text-underline-offset:.25em; }
+  nav a { padding:.6rem 0; font-weight:600; }
+  article { display:grid; grid-template-columns:1fr 1fr; gap:6%; margin-top:2rem; border-top:1px solid var(--line); padding:2rem 0; scroll-margin-top:1rem; }
+  #context { grid-template-columns:1.6fr 1fr; align-items:center; }
+  h2 { font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.3; margin:.6rem 0 1rem; letter-spacing:-.045em; }
+  strong, b, td:last-child { color:var(--accent); }
+  b { font-size:1.6rem; }
+  video { width:100%; max-height:65vh; border-radius:.65rem; background:#111; }
+  table { width:100%; font-variant-numeric:tabular-nums; border-collapse:collapse; font-size:clamp(.79rem,1.6vw,1rem); }
+  th,td { padding:.65rem 0; text-align:right; border-bottom:1px solid var(--line); }
+  th:first-child, caption { text-align:left; }
+  .limit { color:var(--muted); font-size:.92rem; }
+  @media(max-width:760px) { article,#context { grid-template-columns:minmax(0,1fr); gap:1rem; padding-bottom:0; } }
+</style>
