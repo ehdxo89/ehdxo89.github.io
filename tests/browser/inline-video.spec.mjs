@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-for (const slug of ['reading-route-video', 'pxpad']) {
+for (const slug of ['reading-route-video', 'pxpad', 'cases']) {
   test(slug + ' starts inline once and respects reduced motion', async ({ page }) => {
     // Exercise a blocked play request without depending on an installed H.264 codec.
     await page.addInitScript(() => {
@@ -11,7 +11,7 @@ for (const slug of ['reading-route-video', 'pxpad']) {
     });
     for (const reducedMotion of ['no-preference', 'reduce']) {
       await page.emulateMedia({ reducedMotion });
-      await page.goto('/studies/' + slug + '/');
+      await page.goto(slug === 'cases' ? '/cases/' : '/studies/' + slug + '/');
       const video = page.locator('article video');
       await video.evaluate(v => v.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await expect(video).toBeInViewport({ ratio: 0.5 });

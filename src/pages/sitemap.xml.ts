@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { publishedPosts } from '../lib/posts';
 
-const publicPages = ['/', '/studies/', '/projects/', '/projects/leonida/', '/projects/slack-codex/'];
+const publicPages = ['/', '/cases/', '/studies/', '/projects/', '/projects/leonida/', '/projects/slack-codex/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const posts = await publishedPosts();
